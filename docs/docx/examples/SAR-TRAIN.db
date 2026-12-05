@@ -1,0 +1,147 @@
+record(ao, "TRN:SAR:TC01:TEMP:SP") {
+    field(VAL, "4.5")
+    field(EGU, "K")
+    field(PREC, "2")
+    field(PINI, "YES")
+    field(FLNK, "TRN:SAR:TC01:TEMP:RB")
+}
+
+record(ai, "TRN:SAR:TC01:TEMP:RB") {
+    field(INP, "TRN:SAR:TC01:TEMP:SP NPP")
+    field(EGU, "K")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
+
+record(ao, "TRN:SAR:TC02:TEMP:SP") {
+    field(VAL, "40.0")
+    field(EGU, "K")
+    field(PREC, "2")
+    field(PINI, "YES")
+    field(FLNK, "TRN:SAR:TC02:TEMP:RB")
+}
+
+record(ai, "TRN:SAR:TC02:TEMP:RB") {
+    field(INP, "TRN:SAR:TC02:TEMP:SP NPP")
+    field(EGU, "K")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
+
+record(ao, "TRN:SAR:PC01:PRES:SP") {
+    field(VAL, "1.2")
+    field(EGU, "bar")
+    field(PREC, "2")
+    field(PINI, "YES")
+    field(FLNK, "TRN:SAR:PC01:PRES:RB")
+}
+
+record(ai, "TRN:SAR:PC01:PRES:RB") {
+    field(INP, "TRN:SAR:PC01:PRES:SP NPP")
+    field(EGU, "bar")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
+
+record(ao, "TRN:SAR:PC02:PRES:SP") {
+    field(VAL, "2.4")
+    field(EGU, "bar")
+    field(PREC, "2")
+    field(PINI, "YES")
+    field(FLNK, "TRN:SAR:PC02:PRES:RB")
+}
+
+record(ai, "TRN:SAR:PC02:PRES:RB") {
+    field(INP, "TRN:SAR:PC02:PRES:SP NPP")
+    field(EGU, "bar")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
+
+record(ao, "TRN:SAR:FC01:FLOW:SP") {
+    field(VAL, "12.0")
+    field(EGU, "g/s")
+    field(PREC, "2")
+    field(PINI, "YES")
+    field(FLNK, "TRN:SAR:FC01:FLOW:RB")
+}
+
+record(ai, "TRN:SAR:FC01:FLOW:RB") {
+    field(INP, "TRN:SAR:FC01:FLOW:SP NPP")
+    field(EGU, "g/s")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
+
+record(ao, "TRN:SAR:FC02:FLOW:SP") {
+    field(VAL, "8.0")
+    field(EGU, "g/s")
+    field(PREC, "2")
+    field(PINI, "YES")
+    field(FLNK, "TRN:SAR:FC02:FLOW:RB")
+}
+
+record(ai, "TRN:SAR:FC02:FLOW:RB") {
+    field(INP, "TRN:SAR:FC02:FLOW:SP NPP")
+    field(EGU, "g/s")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
+
+record(ao, "TRN:SAR:CV01:OPEN:SP") {
+    field(VAL, "35.0")
+    field(EGU, "%")
+    field(PREC, "2")
+    field(PINI, "YES")
+    field(FLNK, "TRN:SAR:CV01:OPEN:RB")
+}
+
+record(ai, "TRN:SAR:CV01:OPEN:RB") {
+    field(INP, "TRN:SAR:CV01:OPEN:SP NPP")
+    field(EGU, "%")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
+
+record(ao, "TRN:SAR:CV02:OPEN:SP") {
+    field(VAL, "60.0")
+    field(EGU, "%")
+    field(PREC, "2")
+    field(PINI, "YES")
+    field(FLNK, "TRN:SAR:CV02:OPEN:RB")
+}
+
+record(ai, "TRN:SAR:CV02:OPEN:RB") {
+    field(INP, "TRN:SAR:CV02:OPEN:SP NPP")
+    field(EGU, "%")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
+
+record(ai, "TRN:SAR:TT03:TEMP") {
+    field(INP, "4.7")
+    field(EGU, "K")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
+
+record(ai, "TRN:SAR:PT03:PRES") {
+    field(INP, "1.18")
+    field(EGU, "bar")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
+
+record(ai, "TRN:SAR:FT03:FLOW") {
+    field(INP, "11.8")
+    field(EGU, "g/s")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
+
+record(ai, "TRN:SAR:LT01:LEVEL") {
+    field(INP, "72.0")
+    field(EGU, "%")
+    field(PREC, "2")
+    field(PINI, "YES")
+}
