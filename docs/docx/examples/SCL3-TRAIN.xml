@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config name="SCL3-TRAIN">
+  <component name="QWR">
+    <pv name="TRN:SCL31-BL01:CM01-PT8101:VacuumR">
+      <description>QWR 01-PT8101:VacuumR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL31-BL01:CM02-PT8102:VacuumR">
+      <description>QWR 02-PT8102:VacuumR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL31-BL01:CM07-TT8406:TempR">
+      <description>QWR 07-TT8406:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL31-BL01:CM16-TT8502:TempR">
+      <description>QWR 16-TT8502:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL31-BL01:CM20-TT8403:TempR">
+      <description>QWR 20-TT8403:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+  </component>
+  <component name="HWR-A">
+    <pv name="TRN:SCL32-BL02:CM01-PT8101:VacuumR">
+      <description>HWR-A 01-PT8101:VacuumR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL32-BL02:CM03-TT8203:TempR">
+      <description>HWR-A 03-TT8203:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL32-BL02:CM08-TT8206:TempR">
+      <description>HWR-A 08-TT8206:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL32-BL02:CM09-PT8102:VacuumR">
+      <description>HWR-A 09-PT8102:VacuumR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL32-BL02:CM13-TT8602:TempR">
+      <description>HWR-A 13-TT8602:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+  </component>
+  <component name="HWR-B">
+    <pv name="TRN:SCL32-BL03:CM01-TT8213:TempR">
+      <description>HWR-B 01-TT8213:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL32-BL03:CM07-TT8213:TempR">
+      <description>HWR-B 07-TT8213:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL32-BL03:CM12-PT8102:VacuumR">
+      <description>HWR-B 12-PT8102:VacuumR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL32-BL03:CM14-TT8502:TempR">
+      <description>HWR-B 14-TT8502:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:SCL32-BL03:CM18-TT8213:TempR">
+      <description>HWR-B 18-TT8213:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+  </component>
+  <component name="P2DT">
+    <pv name="TRN:P2DT-BL04:CM01-PT8101:VacuumR">
+      <description>P2DT 01-PT8101:VacuumR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:P2DT-BL04:CM01-PT8104:VacuumR">
+      <description>P2DT 01-PT8104:VacuumR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:P2DT-BL04:CM01-TT8404:TempR">
+      <description>P2DT 01-TT8404:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:P2DT-BL04:CM01-TT8601:TempR">
+      <description>P2DT 01-TT8601:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+    <pv name="TRN:P2DT-BL04:CM01-TT8602:TempR">
+      <description>P2DT 01-TT8602:TempR</description>
+      <enabled>true</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+  </component>
+</config>

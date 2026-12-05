@@ -1,0 +1,1158 @@
+diff --git a/app/alarm/examples/global-alarm-set.bob b/app/alarm/examples/global-alarm-set.bob
+new file mode 100644
+index 0000000000000000000000000000000000000000..de3a7cee4daa1f5524591dd0726e8d142e219174
+--- /dev/null
++++ b/app/alarm/examples/global-alarm-set.bob
+@@ -0,0 +1,29 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<display version="2.0.0">
++  <name>Global Alarm Set</name>
++  <width>240</width>
++  <height>60</height>
++  <widget type="action_button" version="3.0.0">
++    <name>Alarm log disable list</name>
++    <text>Alarm log disable list</text>
++    <x>10</x>
++    <y>10</y>
++    <width>220</width>
++    <height>40</height>
++    <actions>
++      <action type="execute">
++        <description>Open the disable list for the configured alarm system</description>
++        <script file="EmbeddedPy">
++          <text><![CDATA[from javafx.application import Platform
++from org.phoebus.applications.alarm import AlarmSystem
++from org.phoebus.applications.alarm.ui import AlarmURI
++from org.phoebus.framework.workbench import ApplicationService
++
++resource = AlarmURI.createURI(AlarmSystem.server, AlarmSystem.config_name, "view=disable_list")
++Platform.runLater(lambda: ApplicationService.createInstance("alarm_tree", resource))
++]]></text>
++        </script>
++      </action>
++    </actions>
++  </widget>
++</display>
+diff --git a/app/alarm/examples/scl3-alarm-log-disable.txt b/app/alarm/examples/scl3-alarm-log-disable.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..592faac11074bb9ae16733ef828781d4bc6be3eb
+--- /dev/null
++++ b/app/alarm/examples/scl3-alarm-log-disable.txt
+@@ -0,0 +1,422 @@
++P2DT-BL04:CM01-PT8101:VacuumR
++P2DT-BL04:CM01-PT8103:VacuumR
++P2DT-BL04:CM01-PT8104:VacuumR
++P2DT-BL04:CM01-PT8113:VacuumR
++P2DT-BL04:CM01-TT8205:TempR
++P2DT-BL04:CM01-TT8208:TempR
++P2DT-BL04:CM01-TT8404:TempR
++P2DT-BL04:CM01-TT8601:TempR
++P2DT-BL04:CM01-TT8602:TempR
++SCL31-BL01:CM01-PT8101:VacuumR
++SCL31-BL01:CM01-PT8104:VacuumR
++SCL31-BL01:CM01-TT8405:TempR
++SCL31-BL01:CM01-TT8406:TempR
++SCL31-BL01:CM02-PT8101:VacuumR
++SCL31-BL01:CM02-PT8102:VacuumR
++SCL31-BL01:CM02-PT8104:VacuumR
++SCL31-BL01:CM02-TT8405:TempR
++SCL31-BL01:CM02-TT8406:TempR
++SCL31-BL01:CM03-PT8101:VacuumR
++SCL31-BL01:CM03-PT8104:VacuumR
++SCL31-BL01:CM03-TT8405:TempR
++SCL31-BL01:CM03-TT8406:TempR
++SCL31-BL01:CM04-PT8101:VacuumR
++SCL31-BL01:CM04-PT8104:VacuumR
++SCL31-BL01:CM04-TT8405:TempR
++SCL31-BL01:CM04-TT8406:TempR
++SCL31-BL01:CM05-PT8101:VacuumR
++SCL31-BL01:CM05-PT8104:VacuumR
++SCL31-BL01:CM05-TT8405:TempR
++SCL31-BL01:CM05-TT8406:TempR
++SCL31-BL01:CM06-PT8101:VacuumR
++SCL31-BL01:CM06-PT8104:VacuumR
++SCL31-BL01:CM06-TT8405:TempR
++SCL31-BL01:CM06-TT8406:TempR
++SCL31-BL01:CM07-PT8101:VacuumR
++SCL31-BL01:CM07-PT8104:VacuumR
++SCL31-BL01:CM07-TT8405:TempR
++SCL31-BL01:CM07-TT8406:TempR
++SCL31-BL01:CM08-PT8101:VacuumR
++SCL31-BL01:CM08-PT8104:VacuumR
++SCL31-BL01:CM08-TT8405:TempR
++SCL31-BL01:CM08-TT8406:TempR
++SCL31-BL01:CM09-PT8101:VacuumR
++SCL31-BL01:CM09-PT8104:VacuumR
++SCL31-BL01:CM09-TT8405:TempR
++SCL31-BL01:CM09-TT8406:TempR
++SCL31-BL01:CM10-PT8101:VacuumR
++SCL31-BL01:CM10-PT8104:VacuumR
++SCL31-BL01:CM10-TT8405:TempR
++SCL31-BL01:CM10-TT8406:TempR
++SCL31-BL01:CM11-PT8101:VacuumR
++SCL31-BL01:CM11-PT8102:VacuumR
++SCL31-BL01:CM11-PT8104:VacuumR
++SCL31-BL01:CM11-TT8405:TempR
++SCL31-BL01:CM11-TT8406:TempR
++SCL31-BL01:CM12-PT8101:VacuumR
++SCL31-BL01:CM12-PT8104:VacuumR
++SCL31-BL01:CM12-TT8405:TempR
++SCL31-BL01:CM12-TT8406:TempR
++SCL31-BL01:CM13-PT8101:VacuumR
++SCL31-BL01:CM13-PT8104:VacuumR
++SCL31-BL01:CM13-TT8405:TempR
++SCL31-BL01:CM13-TT8406:TempR
++SCL31-BL01:CM14-PT8101:VacuumR
++SCL31-BL01:CM14-PT8104:VacuumR
++SCL31-BL01:CM14-TT8405:TempR
++SCL31-BL01:CM14-TT8406:TempR
++SCL31-BL01:CM15-PT8101:VacuumR
++SCL31-BL01:CM15-PT8104:VacuumR
++SCL31-BL01:CM15-TT8405:TempR
++SCL31-BL01:CM15-TT8406:TempR
++SCL31-BL01:CM16-PT8101:VacuumR
++SCL31-BL01:CM16-PT8104:VacuumR
++SCL31-BL01:CM16-TT8404:TempR
++SCL31-BL01:CM16-TT8405:TempR
++SCL31-BL01:CM16-TT8406:TempR
++SCL31-BL01:CM16-TT8502:TempR
++SCL31-BL01:CM17-PT8101:VacuumR
++SCL31-BL01:CM17-PT8104:VacuumR
++SCL31-BL01:CM17-TT8405:TempR
++SCL31-BL01:CM17-TT8406:TempR
++SCL31-BL01:CM18-PT8101:VacuumR
++SCL31-BL01:CM18-PT8104:VacuumR
++SCL31-BL01:CM18-TT8405:TempR
++SCL31-BL01:CM18-TT8406:TempR
++SCL31-BL01:CM19-PT8101:VacuumR
++SCL31-BL01:CM19-PT8104:VacuumR
++SCL31-BL01:CM19-TT8405:TempR
++SCL31-BL01:CM19-TT8406:TempR
++SCL31-BL01:CM20-PT8101:VacuumR
++SCL31-BL01:CM20-PT8104:VacuumR
++SCL31-BL01:CM20-TT8403:TempR
++SCL31-BL01:CM20-TT8405:TempR
++SCL31-BL01:CM20-TT8406:TempR
++SCL31-BL01:CM21-PT8101:VacuumR
++SCL31-BL01:CM21-PT8104:VacuumR
++SCL31-BL01:CM21-TT8405:TempR
++SCL31-BL01:CM21-TT8406:TempR
++SCL31-BL01:CM22-PT8101:VacuumR
++SCL31-BL01:CM22-PT8104:VacuumR
++SCL31-BL01:CM22-TT8405:TempR
++SCL31-BL01:CM22-TT8406:TempR
++SCL32-BL02:CM01-PT8101:VacuumR
++SCL32-BL02:CM01-PT8102:VacuumR
++SCL32-BL02:CM01-PT8104:VacuumR
++SCL32-BL02:CM01-TT8205:TempR
++SCL32-BL02:CM01-TT8208:TempR
++SCL32-BL02:CM01-TT8404:TempR
++SCL32-BL02:CM01-TT8601:TempR
++SCL32-BL02:CM01-TT8602:TempR
++SCL32-BL02:CM02-PT8101:VacuumR
++SCL32-BL02:CM02-PT8104:VacuumR
++SCL32-BL02:CM02-TT8205:TempR
++SCL32-BL02:CM02-TT8208:TempR
++SCL32-BL02:CM02-TT8404:TempR
++SCL32-BL02:CM02-TT8601:TempR
++SCL32-BL02:CM02-TT8602:TempR
++SCL32-BL02:CM03-PT8101:VacuumR
++SCL32-BL02:CM03-PT8103:VacuumR
++SCL32-BL02:CM03-PT8104:VacuumR
++SCL32-BL02:CM03-TT8203:TempR
++SCL32-BL02:CM03-TT8204:TempR
++SCL32-BL02:CM03-TT8205:TempR
++SCL32-BL02:CM03-TT8208:TempR
++SCL32-BL02:CM03-TT8404:TempR
++SCL32-BL02:CM03-TT8601:TempR
++SCL32-BL02:CM03-TT8602:TempR
++SCL32-BL02:CM04-PT8101:VacuumR
++SCL32-BL02:CM04-PT8104:VacuumR
++SCL32-BL02:CM04-TT8205:TempR
++SCL32-BL02:CM04-TT8208:TempR
++SCL32-BL02:CM04-TT8404:TempR
++SCL32-BL02:CM04-TT8601:TempR
++SCL32-BL02:CM04-TT8602:TempR
++SCL32-BL02:CM05-PT8101:VacuumR
++SCL32-BL02:CM05-PT8104:VacuumR
++SCL32-BL02:CM05-TT8205:TempR
++SCL32-BL02:CM05-TT8208:TempR
++SCL32-BL02:CM05-TT8404:TempR
++SCL32-BL02:CM05-TT8601:TempR
++SCL32-BL02:CM05-TT8602:TempR
++SCL32-BL02:CM06-PT8101:VacuumR
++SCL32-BL02:CM06-PT8104:VacuumR
++SCL32-BL02:CM06-TT8205:TempR
++SCL32-BL02:CM06-TT8208:TempR
++SCL32-BL02:CM06-TT8404:TempR
++SCL32-BL02:CM06-TT8601:TempR
++SCL32-BL02:CM06-TT8602:TempR
++SCL32-BL02:CM07-PT8101:VacuumR
++SCL32-BL02:CM07-PT8104:VacuumR
++SCL32-BL02:CM07-TT8205:TempR
++SCL32-BL02:CM07-TT8208:TempR
++SCL32-BL02:CM07-TT8404:TempR
++SCL32-BL02:CM07-TT8601:TempR
++SCL32-BL02:CM07-TT8602:TempR
++SCL32-BL02:CM08-PT8101:VacuumR
++SCL32-BL02:CM08-PT8104:VacuumR
++SCL32-BL02:CM08-TT8203:TempR
++SCL32-BL02:CM08-TT8205:TempR
++SCL32-BL02:CM08-TT8206:TempR
++SCL32-BL02:CM08-TT8208:TempR
++SCL32-BL02:CM08-TT8404:TempR
++SCL32-BL02:CM08-TT8601:TempR
++SCL32-BL02:CM08-TT8602:TempR
++SCL32-BL02:CM09-PT8101:VacuumR
++SCL32-BL02:CM09-PT8102:VacuumR
++SCL32-BL02:CM09-PT8104:VacuumR
++SCL32-BL02:CM09-TT8205:TempR
++SCL32-BL02:CM09-TT8208:TempR
++SCL32-BL02:CM09-TT8404:TempR
++SCL32-BL02:CM09-TT8601:TempR
++SCL32-BL02:CM09-TT8602:TempR
++SCL32-BL02:CM10-PT8101:VacuumR
++SCL32-BL02:CM10-PT8104:VacuumR
++SCL32-BL02:CM10-TT8205:TempR
++SCL32-BL02:CM10-TT8208:TempR
++SCL32-BL02:CM10-TT8404:TempR
++SCL32-BL02:CM10-TT8601:TempR
++SCL32-BL02:CM10-TT8602:TempR
++SCL32-BL02:CM11-PT8101:VacuumR
++SCL32-BL02:CM11-PT8104:VacuumR
++SCL32-BL02:CM11-TT8205:TempR
++SCL32-BL02:CM11-TT8208:TempR
++SCL32-BL02:CM11-TT8404:TempR
++SCL32-BL02:CM11-TT8601:TempR
++SCL32-BL02:CM11-TT8602:TempR
++SCL32-BL02:CM12-PT8101:VacuumR
++SCL32-BL02:CM12-PT8102:VacuumR
++SCL32-BL02:CM12-PT8104:VacuumR
++SCL32-BL02:CM12-TT8205:TempR
++SCL32-BL02:CM12-TT8208:TempR
++SCL32-BL02:CM12-TT8404:TempR
++SCL32-BL02:CM12-TT8601:TempR
++SCL32-BL02:CM12-TT8602:TempR
++SCL32-BL02:CM13-PT8101:VacuumR
++SCL32-BL02:CM13-PT8102:VacuumR
++SCL32-BL02:CM13-PT8104:VacuumR
++SCL32-BL02:CM13-TT8205:TempR
++SCL32-BL02:CM13-TT8208:TempR
++SCL32-BL02:CM13-TT8404:TempR
++SCL32-BL02:CM13-TT8601:TempR
++SCL32-BL02:CM13-TT8602:TempR
++SCL32-BL03:CM01-PT8101:VacuumR
++SCL32-BL03:CM01-PT8104:VacuumR
++SCL32-BL03:CM01-TT8205:TempR
++SCL32-BL03:CM01-TT8208:TempR
++SCL32-BL03:CM01-TT8211:TempR
++SCL32-BL03:CM01-TT8213:TempR
++SCL32-BL03:CM01-TT8214:TempR
++SCL32-BL03:CM01-TT8404:TempR
++SCL32-BL03:CM01-TT8601:TempR
++SCL32-BL03:CM01-TT8602:TempR
++SCL32-BL03:CM01-TT8603:TempR
++SCL32-BL03:CM01-TT8604:TempR
++SCL32-BL03:CM02-PT8101:VacuumR
++SCL32-BL03:CM02-PT8104:VacuumR
++SCL32-BL03:CM02-TT8205:TempR
++SCL32-BL03:CM02-TT8206:TempR
++SCL32-BL03:CM02-TT8208:TempR
++SCL32-BL03:CM02-TT8211:TempR
++SCL32-BL03:CM02-TT8214:TempR
++SCL32-BL03:CM02-TT8404:TempR
++SCL32-BL03:CM02-TT8601:TempR
++SCL32-BL03:CM02-TT8602:TempR
++SCL32-BL03:CM02-TT8603:TempR
++SCL32-BL03:CM02-TT8604:TempR
++SCL32-BL03:CM03-PT8101:VacuumR
++SCL32-BL03:CM03-PT8104:VacuumR
++SCL32-BL03:CM03-TT8205:TempR
++SCL32-BL03:CM03-TT8208:TempR
++SCL32-BL03:CM03-TT8211:TempR
++SCL32-BL03:CM03-TT8214:TempR
++SCL32-BL03:CM03-TT8404:TempR
++SCL32-BL03:CM03-TT8601:TempR
++SCL32-BL03:CM03-TT8602:TempR
++SCL32-BL03:CM03-TT8603:TempR
++SCL32-BL03:CM03-TT8604:TempR
++SCL32-BL03:CM04-PT8101:VacuumR
++SCL32-BL03:CM04-PT8104:VacuumR
++SCL32-BL03:CM04-TT8205:TempR
++SCL32-BL03:CM04-TT8208:TempR
++SCL32-BL03:CM04-TT8211:TempR
++SCL32-BL03:CM04-TT8214:TempR
++SCL32-BL03:CM04-TT8404:TempR
++SCL32-BL03:CM04-TT8601:TempR
++SCL32-BL03:CM04-TT8602:TempR
++SCL32-BL03:CM04-TT8603:TempR
++SCL32-BL03:CM04-TT8604:TempR
++SCL32-BL03:CM05-PT8101:VacuumR
++SCL32-BL03:CM05-PT8104:VacuumR
++SCL32-BL03:CM05-TT8205:TempR
++SCL32-BL03:CM05-TT8208:TempR
++SCL32-BL03:CM05-TT8211:TempR
++SCL32-BL03:CM05-TT8214:TempR
++SCL32-BL03:CM05-TT8404:TempR
++SCL32-BL03:CM05-TT8601:TempR
++SCL32-BL03:CM05-TT8602:TempR
++SCL32-BL03:CM05-TT8603:TempR
++SCL32-BL03:CM05-TT8604:TempR
++SCL32-BL03:CM06-PT8101:VacuumR
++SCL32-BL03:CM06-PT8104:VacuumR
++SCL32-BL03:CM06-TT8205:TempR
++SCL32-BL03:CM06-TT8208:TempR
++SCL32-BL03:CM06-TT8211:TempR
++SCL32-BL03:CM06-TT8214:TempR
++SCL32-BL03:CM06-TT8404:TempR
++SCL32-BL03:CM06-TT8601:TempR
++SCL32-BL03:CM06-TT8602:TempR
++SCL32-BL03:CM06-TT8603:TempR
++SCL32-BL03:CM06-TT8604:TempR
++SCL32-BL03:CM07-PT8101:VacuumR
++SCL32-BL03:CM07-PT8104:VacuumR
++SCL32-BL03:CM07-TT8205:TempR
++SCL32-BL03:CM07-TT8208:TempR
++SCL32-BL03:CM07-TT8211:TempR
++SCL32-BL03:CM07-TT8213:TempR
++SCL32-BL03:CM07-TT8214:TempR
++SCL32-BL03:CM07-TT8404:TempR
++SCL32-BL03:CM07-TT8601:TempR
++SCL32-BL03:CM07-TT8602:TempR
++SCL32-BL03:CM07-TT8603:TempR
++SCL32-BL03:CM07-TT8604:TempR
++SCL32-BL03:CM08-PT8101:VacuumR
++SCL32-BL03:CM08-PT8104:VacuumR
++SCL32-BL03:CM08-TT8204:TempR
++SCL32-BL03:CM08-TT8205:TempR
++SCL32-BL03:CM08-TT8208:TempR
++SCL32-BL03:CM08-TT8211:TempR
++SCL32-BL03:CM08-TT8214:TempR
++SCL32-BL03:CM08-TT8404:TempR
++SCL32-BL03:CM08-TT8601:TempR
++SCL32-BL03:CM08-TT8602:TempR
++SCL32-BL03:CM08-TT8603:TempR
++SCL32-BL03:CM08-TT8604:TempR
++SCL32-BL03:CM09-PT8101:VacuumR
++SCL32-BL03:CM09-PT8104:VacuumR
++SCL32-BL03:CM09-TT8205:TempR
++SCL32-BL03:CM09-TT8208:TempR
++SCL32-BL03:CM09-TT8211:TempR
++SCL32-BL03:CM09-TT8214:TempR
++SCL32-BL03:CM09-TT8404:TempR
++SCL32-BL03:CM09-TT8601:TempR
++SCL32-BL03:CM09-TT8602:TempR
++SCL32-BL03:CM09-TT8603:TempR
++SCL32-BL03:CM09-TT8604:TempR
++SCL32-BL03:CM10-PT8101:VacuumR
++SCL32-BL03:CM10-PT8104:VacuumR
++SCL32-BL03:CM10-TT8205:TempR
++SCL32-BL03:CM10-TT8208:TempR
++SCL32-BL03:CM10-TT8211:TempR
++SCL32-BL03:CM10-TT8214:TempR
++SCL32-BL03:CM10-TT8404:TempR
++SCL32-BL03:CM10-TT8601:TempR
++SCL32-BL03:CM10-TT8602:TempR
++SCL32-BL03:CM10-TT8603:TempR
++SCL32-BL03:CM10-TT8604:TempR
++SCL32-BL03:CM11-PT8101:VacuumR
++SCL32-BL03:CM11-PT8104:VacuumR
++SCL32-BL03:CM11-TT8205:TempR
++SCL32-BL03:CM11-TT8206:TempR
++SCL32-BL03:CM11-TT8208:TempR
++SCL32-BL03:CM11-TT8211:TempR
++SCL32-BL03:CM11-TT8214:TempR
++SCL32-BL03:CM11-TT8404:TempR
++SCL32-BL03:CM11-TT8601:TempR
++SCL32-BL03:CM11-TT8602:TempR
++SCL32-BL03:CM11-TT8603:TempR
++SCL32-BL03:CM11-TT8604:TempR
++SCL32-BL03:CM12-PT8101:VacuumR
++SCL32-BL03:CM12-PT8102:VacuumR
++SCL32-BL03:CM12-PT8104:VacuumR
++SCL32-BL03:CM12-TT8205:TempR
++SCL32-BL03:CM12-TT8208:TempR
++SCL32-BL03:CM12-TT8211:TempR
++SCL32-BL03:CM12-TT8214:TempR
++SCL32-BL03:CM12-TT8404:TempR
++SCL32-BL03:CM12-TT8601:TempR
++SCL32-BL03:CM12-TT8602:TempR
++SCL32-BL03:CM12-TT8603:TempR
++SCL32-BL03:CM12-TT8604:TempR
++SCL32-BL03:CM13-PT8101:VacuumR
++SCL32-BL03:CM13-PT8102:VacuumR
++SCL32-BL03:CM13-PT8104:VacuumR
++SCL32-BL03:CM13-TT8205:TempR
++SCL32-BL03:CM13-TT8208:TempR
++SCL32-BL03:CM13-TT8211:TempR
++SCL32-BL03:CM13-TT8214:TempR
++SCL32-BL03:CM13-TT8404:TempR
++SCL32-BL03:CM13-TT8601:TempR
++SCL32-BL03:CM13-TT8602:TempR
++SCL32-BL03:CM13-TT8603:TempR
++SCL32-BL03:CM13-TT8604:TempR
++SCL32-BL03:CM14-PT8101:VacuumR
++SCL32-BL03:CM14-PT8104:VacuumR
++SCL32-BL03:CM14-TT8205:TempR
++SCL32-BL03:CM14-TT8208:TempR
++SCL32-BL03:CM14-TT8211:TempR
++SCL32-BL03:CM14-TT8214:TempR
++SCL32-BL03:CM14-TT8404:TempR
++SCL32-BL03:CM14-TT8502:TempR
++SCL32-BL03:CM14-TT8601:TempR
++SCL32-BL03:CM14-TT8602:TempR
++SCL32-BL03:CM14-TT8603:TempR
++SCL32-BL03:CM14-TT8604:TempR
++SCL32-BL03:CM15-PT8101:VacuumR
++SCL32-BL03:CM15-PT8104:VacuumR
++SCL32-BL03:CM15-TT8204:TempR
++SCL32-BL03:CM15-TT8205:TempR
++SCL32-BL03:CM15-TT8208:TempR
++SCL32-BL03:CM15-TT8211:TempR
++SCL32-BL03:CM15-TT8213:TempR
++SCL32-BL03:CM15-TT8214:TempR
++SCL32-BL03:CM15-TT8404:TempR
++SCL32-BL03:CM15-TT8601:TempR
++SCL32-BL03:CM15-TT8602:TempR
++SCL32-BL03:CM15-TT8603:TempR
++SCL32-BL03:CM15-TT8604:TempR
++SCL32-BL03:CM16-PT8101:VacuumR
++SCL32-BL03:CM16-PT8104:VacuumR
++SCL32-BL03:CM16-TT8205:TempR
++SCL32-BL03:CM16-TT8208:TempR
++SCL32-BL03:CM16-TT8211:TempR
++SCL32-BL03:CM16-TT8214:TempR
++SCL32-BL03:CM16-TT8404:TempR
++SCL32-BL03:CM16-TT8601:TempR
++SCL32-BL03:CM16-TT8602:TempR
++SCL32-BL03:CM16-TT8603:TempR
++SCL32-BL03:CM16-TT8604:TempR
++SCL32-BL03:CM17-PT8101:VacuumR
++SCL32-BL03:CM17-PT8104:VacuumR
++SCL32-BL03:CM17-TT8205:TempR
++SCL32-BL03:CM17-TT8208:TempR
++SCL32-BL03:CM17-TT8211:TempR
++SCL32-BL03:CM17-TT8214:TempR
++SCL32-BL03:CM17-TT8404:TempR
++SCL32-BL03:CM17-TT8601:TempR
++SCL32-BL03:CM17-TT8602:TempR
++SCL32-BL03:CM17-TT8603:TempR
++SCL32-BL03:CM17-TT8604:TempR
++SCL32-BL03:CM18-PT8101:VacuumR
++SCL32-BL03:CM18-PT8104:VacuumR
++SCL32-BL03:CM18-TT8205:TempR
++SCL32-BL03:CM18-TT8208:TempR
++SCL32-BL03:CM18-TT8211:TempR
++SCL32-BL03:CM18-TT8213:TempR
++SCL32-BL03:CM18-TT8214:TempR
++SCL32-BL03:CM18-TT8404:TempR
++SCL32-BL03:CM18-TT8601:TempR
++SCL32-BL03:CM18-TT8602:TempR
++SCL32-BL03:CM18-TT8603:TempR
++SCL32-BL03:CM18-TT8604:TempR
++SCL32-BL03:CM19-PT8101:VacuumR
++SCL32-BL03:CM19-PT8104:VacuumR
++SCL32-BL03:CM19-TT8205:TempR
++SCL32-BL03:CM19-TT8208:TempR
++SCL32-BL03:CM19-TT8211:TempR
++SCL32-BL03:CM19-TT8214:TempR
++SCL32-BL03:CM19-TT8404:TempR
++SCL32-BL03:CM19-TT8601:TempR
++SCL32-BL03:CM19-TT8602:TempR
++SCL32-BL03:CM19-TT8603:TempR
++SCL32-BL03:CM19-TT8604:TempR
+diff --git a/app/alarm/examples/scl3test-disabled.xml b/app/alarm/examples/scl3test-disabled.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..d29d02bb9238092efac478073abccc520b106d76
+--- /dev/null
++++ b/app/alarm/examples/scl3test-disabled.xml
+@@ -0,0 +1,21 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<config name="scl3test">
++  <component name="A">
++    <pv name="SCL3TEST:LISTED">
++      <description>A:LISTED</description>
++      <enabled>false</enabled>
++      <latching>false</latching>
++      <annunciating>true</annunciating>
++    </pv>
++  </component>
++  <component name="B">
++  </component>
++  <component name="C">
++    <pv name="SCL3TEST:CONTROL">
++      <description>C:CONTROL</description>
++      <enabled>false</enabled>
++      <latching>false</latching>
++      <annunciating>true</annunciating>
++    </pv>
++  </component>
++</config>
+diff --git a/app/alarm/model/src/main/java/org/phoebus/applications/alarm/client/AlarmClient.java b/app/alarm/model/src/main/java/org/phoebus/applications/alarm/client/AlarmClient.java
+index c07d56fc9d9e4733396a170d2bc3d886cf122197..96c3c2c0772e18c9a1d176ae0c00c1e1a522a9df 100644
+--- a/app/alarm/model/src/main/java/org/phoebus/applications/alarm/client/AlarmClient.java
++++ b/app/alarm/model/src/main/java/org/phoebus/applications/alarm/client/AlarmClient.java
+@@ -12,10 +12,12 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
+ import org.apache.kafka.clients.consumer.ConsumerRecords;
+ import org.apache.kafka.clients.producer.Producer;
+ import org.apache.kafka.clients.producer.ProducerRecord;
++import org.apache.kafka.clients.producer.RecordMetadata;
+ import org.apache.kafka.common.record.TimestampType;
+ import org.phoebus.applications.alarm.AlarmSystem;
+ import org.phoebus.applications.alarm.model.AlarmTreeItem;
+ import org.phoebus.applications.alarm.model.AlarmTreePath;
++import org.phoebus.applications.alarm.model.EnabledState;
+ import org.phoebus.applications.alarm.model.json.JsonModelReader;
+ import org.phoebus.applications.alarm.model.json.JsonModelWriter;
+ import org.phoebus.applications.alarm.model.json.JsonTags;
+@@ -28,6 +30,7 @@ import java.util.Objects;
+ import java.util.Set;
+ import java.util.concurrent.ConcurrentHashMap;
+ import java.util.concurrent.CopyOnWriteArrayList;
++import java.util.concurrent.Future;
+ import java.util.concurrent.TimeUnit;
+ import java.util.concurrent.atomic.AtomicBoolean;
+ import java.util.logging.Level;
+@@ -317,6 +320,8 @@ public class AlarmClient {
+                             changed_node = node = findOrCreateNode(path, JsonModelReader.isLeafConfigOrState(json));
+                         if (JsonModelReader.updateAlarmItemConfig(node, json))
+                             changed_node = node;
++                        if (node instanceof AlarmClientLeaf pv && JsonModelReader.isLeafConfigOrState(json))
++                            pv.markConfigured();
+                     }
+                 }
+             } else if (type.equals(AlarmSystem.STATE_PREFIX)) {   // State update
+@@ -523,9 +528,33 @@ public class AlarmClient {
+      * @throws Exception on error
+      */
+     public void sendItemConfigurationUpdate(final String path, final AlarmTreeItem<?> config) throws Exception {
+-        final String json = new String(JsonModelWriter.toJsonBytes(config));
++        sendConfiguration(path, config);
++    }
++
++    private Future<RecordMetadata> sendConfiguration(final String path, final AlarmTreeItem<?> config) throws Exception {
++        final String json = JsonModelWriter.toJsonString(config);
+         final ProducerRecord<String, String> record = new ProducerRecord<>(config_topic, AlarmSystem.CONFIG_PREFIX + path, json);
+-        producer.send(record);
++        return producer.send(record);
++    }
++
++    /** Change only enablement, using the current configuration. Call off the UI thread.
++     *  @return true if an update was sent and acknowledged by the producer
++     */
++    public boolean updatePVEnablement(final AlarmClientLeaf pv, final EnabledState expected,
++                                      final boolean enable) throws Exception {
++        final String path = pv.getPathName();
++        if (!pv.isConfigured() || findNode(path) != pv)
++            throw new IllegalStateException("PV registration changed: " + path);
++
++        final AlarmClientLeaf copy = pv.createDetachedCopy();
++        final EnabledState current = copy.getEnabled();
++        if (!copy.setEnabled(enable))
++            return false;
++        if (!current.equals(expected))
++            throw new IllegalStateException("PV enablement changed since preview: " + path);
++
++        sendConfiguration(path, copy).get(KAFKA_CLIENT_TIMEOUT, TimeUnit.SECONDS);
++        return true;
+     }
+ 
+     /**
+diff --git a/app/alarm/model/src/main/java/org/phoebus/applications/alarm/client/AlarmClientLeaf.java b/app/alarm/model/src/main/java/org/phoebus/applications/alarm/client/AlarmClientLeaf.java
+index 2c0260bfe9d561d08eaec05995d26a95eb247ec6..777a3d3870a80622adffcb9ae24b7aede393b965 100644
+--- a/app/alarm/model/src/main/java/org/phoebus/applications/alarm/client/AlarmClientLeaf.java
++++ b/app/alarm/model/src/main/java/org/phoebus/applications/alarm/client/AlarmClientLeaf.java
+@@ -27,6 +27,20 @@ import org.phoebus.applications.alarm.model.SeverityLevel;
+ @SuppressWarnings("nls")
+ public class AlarmClientLeaf extends AlarmTreeItemWithState<ClientState> implements AlarmTreeLeaf
+ {
++    // State replay can create a leaf before its configuration record arrives.
++    private volatile boolean configured;
++
++    void markConfigured()
++    {
++        configured = true;
++    }
++
++    /** @return Whether the client has received a configuration for this leaf */
++    public boolean isConfigured()
++    {
++        return configured;
++    }
++
+     private volatile String description;
+ 
+     private final AtomicBoolean latching = new AtomicBoolean(true);
+diff --git a/app/alarm/model/src/main/java/org/phoebus/applications/alarm/model/json/JsonModelReader.java b/app/alarm/model/src/main/java/org/phoebus/applications/alarm/model/json/JsonModelReader.java
+index 0f86d2ea5a3b4fea1db35854bc72b1664c084ffb..5f4da6e4d709cd1f57e7f7750380b881921d9c87 100644
+--- a/app/alarm/model/src/main/java/org/phoebus/applications/alarm/model/json/JsonModelReader.java
++++ b/app/alarm/model/src/main/java/org/phoebus/applications/alarm/model/json/JsonModelReader.java
+@@ -220,7 +220,7 @@ public class JsonModelReader
+                     if (enabled_date.isAfter(LocalDateTime.now())) {
+                         changed |= node.setEnabledDate(enabled_date);
+                     } else {
+-                        node.setEnabled(true);
++                        changed |= node.setEnabled(true);
+                     }
+                  }
+                  catch (Exception ex) {
+@@ -230,7 +230,7 @@ public class JsonModelReader
+             }
+         }
+         else {
+-            node.setEnabled(true);
++            changed |= node.setEnabled(true);
+         }
+ 
+ 
+diff --git a/app/alarm/ui/doc/index.rst b/app/alarm/ui/doc/index.rst
+index f15e789175c191893bedcc71741b5776487bfca5..a5947b5178ea0907cb372ae5be7f430b5dc34224 100644
+--- a/app/alarm/ui/doc/index.rst
++++ b/app/alarm/ui/doc/index.rst
+@@ -424,6 +424,22 @@ With the Disable Alarms menu item (Alarm Tree only) user may disable an alarm it
+ node. The alarm(s) will stay disabled until explicitly enabled by the user. See also notes below for
+ more information on how disabled alarms are handled upon import of the alarm configuration XML file.
+ 
++Alarm log disable list
++----------------------
++
++In the Alarm Tree toolbar, open **Alarm log disable list** to change registered
++PVs by exact, case-sensitive name across components of the current configuration.
++Paste one PV per line or choose **Load text file…** for a UTF-8 list.
++**Add / Disable…** disables matching entries indefinitely.
++**Remove / Enable…** restores permanently disabled entries. Select names in the
++upper list and click **Use selected names** to restore them without retyping.
++Review the affected alarm paths, unmatched names and timed shelves before pressing OK.
++
++.. toctree::
++   :maxdepth: 1
++
++   scl3-disable-list
++
+ Configuration Editor
+ --------------------
+ 
+diff --git a/app/alarm/ui/doc/scl3-disable-list.rst b/app/alarm/ui/doc/scl3-disable-list.rst
+new file mode 100644
+index 0000000000000000000000000000000000000000..db9784611d057f7854a20d616833face27d724ee
+--- /dev/null
++++ b/app/alarm/ui/doc/scl3-disable-list.rst
+@@ -0,0 +1,103 @@
++SCL3 알람 로그 제외 목록 운영 및 시험 결과
++============================================================
++
++과업지시서 3.1.3의 그림 10에 따라 알람 구성에 등록된 PV의 감시를 일괄 중지하거나 복원한다.
++Alarm Server가 해당 PV의 구독을 중지하면 새로운 PV 경보가 Alarm Client와 Alarm Logger에 전달되지 않는다.
++Logger에는 설정 변경과 비활성화 시점의 상태 전환이 기록될 수 있다. 기존 이력은 계속 조회할 수 있다.
++
++운전 중 목록 적용과 복원
++----------------------------------------
++
++1. Phoebus의 **Applications → Alarm → Alarm Tree** 에서 대상 알람 구성을 선택한다.
++   도구 모음의 **Alarm log disable list** 를 누르고 창 제목의 구성 이름을 확인한다.
++   설정 권한은 기존 트리 편집과 동일하다. ``alarm_config.<구성이름>`` 권한을 정의한 곳은
++   해당 권한을 사용하며, 그 외에는 ``alarm_config`` 를 사용한다.
++2. **PV names to add or remove** 에 PV 이름을 한 줄에 하나씩 붙여 넣거나
++   **Load text file…** 로 UTF-8 파일을 연다. 파일을 여는 단계에서는 설정을 전송하지 않는다.
++   표 2·3을 적용하려면 저장소의 ``app/alarm/examples/scl3-alarm-log-disable.txt`` 를 선택한다.
++   표 2의 범위를 펼친 395개와 표 3의 28개 중 ``SCL31-BL01:CM07-TT8406:TempR`` 가 겹쳐
++   파일에 서로 다른 이름이 422개 있다.
++3. **Add / Disable…** 을 누른다. 미리보기에서 바뀔 알람 트리 경로와 등록되지 않은 이름을 확인한다.
++   이름은 대소문자를 구분하고 빈 줄과 중복 입력을 무시한다. 여러 경로에 같은 이름이 등록되어 있으면
++   일치하는 모든 경로가 대상이다. **OK** 를 누르면 변경할 경로에 대해서만 설정을 보낸다.
++4. **Permanently disabled PVs** 에서 현재 비활성화된 이름을 확인한다. 같은 구성을 보는 다른 클라이언트와
++   상태를 공유하며, 기존 우클릭 메뉴로 영구 비활성화한 PV도 표시한다.
++   시간 제한이 있는 일시 중지(shelving)는 별도로 관리한다. 일시 중지된 PV를 명시적으로 추가하면
++   미리보기에 표시한 뒤 영구 비활성화로 바꾼다.
++5. 복원할 때는 위쪽 목록에서 한 개 이상을 선택하고 **Use selected names → Remove / Enable… → OK** 를 누른다.
++   같은 파일을 다시 열어 해당 파일의 이름만 일괄 복원할 수도 있다. 이 동작은 선택한 PV 중 영구 비활성화
++   상태인 항목만 활성화한다. 원래 설정한 지연, 래치, 음성 알림, 활성화 필터는 계속 적용된다.
++   복원 시 IOC가 여전히 경보 상태이면 즉시 다시 표시되고 기록될 수 있다.
++
++전송은 PV별로 진행된다. 완료 창의 수치는 Kafka 전송을 확인한 건수이다.
++중간에 오류가 발생하면 확인한 건수, 중단 경로, 이후 미전송 건수가 표시된다.
++같은 구성에서 목록을 다시 열어 **Refresh list** 로 현재 상태를 확인하고 같은 입력을 다시 적용한다.
++이미 목표 상태인 항목은 건너뛴다.
++
++기존 화면에서 설정하기
++----------------------------------------
++
++소수의 PV 또는 한 계통 전체를 변경할 때는 기존 Alarm Tree에서도 작업할 수 있다.
++트리에서 PV 또는 상위 컴포넌트를 선택하고 우클릭한 뒤 **Disable Alarms** 또는
++**Enable Alarms** 를 누른다. 여러 항목을 선택할 수 있으며, 컴포넌트를 선택하면 하위 PV까지 적용한다.
++도구 모음의 **Expand alarm tree to show disabled PVs** 버튼으로 해당 경로를 펼칠 수 있다.
++
++Global Alarm Set 화면 연결과 서버 설정 인계
++------------------------------------------------------------
++
++저장소의 ``app/alarm/examples/global-alarm-set.bob`` 를 Display Builder에서 열고
++**Alarm log disable list** 버튼을 현장의 Global Alarm Set 화면으로 복사한다.
++버튼은 Phoebus에 설정한 기본 Kafka 서버와 기본 알람 구성
++(``org.phoebus.applications.alarm/server``, ``org.phoebus.applications.alarm/config_name``)을 연다.
++기본 구성과 현장의 SCL3 구성이 다르면 버튼 스크립트의 ``AlarmSystem.config_name`` 을
++해당 구성 이름으로 지정한다. 명령행에서 직접 열 때의 예시는 다음과 같다.
++
++.. code-block:: sh
++
++   phoebus -resource 'alarm://localhost:9092/SCL3?app=alarm_tree&view=disable_list'
++
++Alarm Logger의 ``bootstrap.servers`` 와 ``alarm_topics`` 에는 각각 같은 Kafka 서버와 대상 구성을
++지정한다. Alarm Log Table에서 설정 전후 시간대의 상태 이력과 설정 이력을 확인한다.
++제외 목록은 기존 Kafka 알람 구성에 저장되므로 새 서비스나 별도의 목록 동기화 작업이 필요하지 않다.
++
++현장 설정 인계 시 변경을 확인한 뒤 ``services/alarm-server`` 디렉터리에서 실제 서버 주소와
++구성 이름을 사용해 현재 구성을 XML로 내보낸다. Kafka 인증을 사용하는 곳은 기존
++``-kafka_properties`` 설정도 함께 사용한다.
++
++.. code-block:: sh
++
++   ./alarm-server.sh -server localhost:9092 -config SCL3 -export SCL3-after.xml
++
++격리 환경 검증 (2026-12-05)
++----------------------------------------
++
++별도의 EPICS soft IOC, Kafka 3.6.2, 이 저장소의 Alarm Server와 Alarm Logger,
++Elasticsearch 7.17.5를 사용했다. ``scl3test`` 구성의 서로 다른 구역에 대상
++``SCL3TEST:LISTED`` 와 비교용 ``SCL3TEST:CONTROL`` 을 등록하고 두 레코드에
++같은 값 변화(0 → 10, HIHI 5)를 주었다. 표의 값은 각 자극으로 Elasticsearch 상태 인덱스에
++추가된 MAJOR 건수이다.
++
++.. list-table::
++   :header-rows: 1
++
++   * - 시험 구간
++     - 대상 PV
++     - 비교용 PV
++   * - 두 PV 모두 활성화
++     - 1
++     - 1
++   * - 대상 PV만 목록에 추가
++     - 0
++     - 1
++   * - 대상 PV를 목록에서 제거
++     - 1
++     - 1
++
++실제 Alarm Tree에서 중복 이름과 미등록 이름을 함께 입력해 대상 경로를 확인했다.
++새 클라이언트에서 저장된 목록을 읽고 복원했다. 대상 PV의 설정 이력에도
++``enabled=false`` 와 ``enabled=true`` 가 순서대로 저장됐다.
++Kafka의 PV별 알림 토픽에서도 제외 중에는 비교용 PV만 MAJOR 알림을 보냈고, 복원 후에는 두 PV 모두 알림을 보냈다.
++Global Alarm Set 예제의 버튼 스크립트로 창을 열어 두 PV를 일괄 비활성화하고 새 클라이언트에서 두 PV를 일괄 복원했다.
++두 PV를 함께 비활성화한 시점에 Alarm Server로 내보낸 시험 설정은
++``app/alarm/examples/scl3test-disabled.xml`` 에 있다. 현장 설정 파일은 실제 운영 구성에서
++앞의 내보내기 명령으로 생성한다.
+diff --git a/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmDisableList.java b/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmDisableList.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..1984bb0f01d1f201bc2368848dcb5a6ade77f228
+--- /dev/null
++++ b/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmDisableList.java
+@@ -0,0 +1,66 @@
++package org.phoebus.applications.alarm.ui.tree;
++
++import java.util.ArrayList;
++import java.util.LinkedHashSet;
++import java.util.List;
++import java.util.Set;
++
++import org.phoebus.applications.alarm.client.AlarmClientLeaf;
++import org.phoebus.applications.alarm.model.AlarmTreeItem;
++import org.phoebus.applications.alarm.model.EnabledState;
++
++/** The list is backed by the permanent disable setting of each registered PV. */
++final class AlarmDisableList
++{
++    record Change(AlarmClientLeaf pv, EnabledState previous) {}
++    record Preview(List<Change> changes, Set<String> unknown, int unchanged, int shelved) {}
++
++    static List<AlarmClientLeaf> registeredPVs(final AlarmTreeItem<?> root)
++    {
++        final List<AlarmClientLeaf> leaves = new ArrayList<>();
++        collect(root, leaves);
++        return leaves;
++    }
++
++    private static void collect(final AlarmTreeItem<?> item, final List<AlarmClientLeaf> leaves)
++    {
++        if (item instanceof AlarmClientLeaf pv)
++        {
++            if (pv.isConfigured())
++                leaves.add(pv);
++        }
++        else
++            for (AlarmTreeItem<?> child : item.getChildren())
++                collect(child, leaves);
++    }
++
++    static boolean isListed(final EnabledState state)
++    {
++        return !state.enabled && state.enabled_date == null;
++    }
++
++    static Preview preview(final List<AlarmClientLeaf> leaves, final String text, final boolean enable)
++    {
++        final Set<String> names = new LinkedHashSet<>();
++        text.lines().map(String::strip).filter(line -> !line.isEmpty()).forEach(names::add);
++        final Set<String> unknown = new LinkedHashSet<>(names);
++        final List<Change> changes = new ArrayList<>();
++        int unchanged = 0, shelved = 0;
++        for (AlarmClientLeaf pv : leaves)
++        {
++            if (!names.contains(pv.getName()))
++                continue;
++            unknown.remove(pv.getName());
++            final EnabledState state = pv.getEnabled();
++            if (enable == isListed(state))
++            {
++                changes.add(new Change(pv, state));
++                if (state.enabled_date != null)
++                    ++shelved;
++            }
++            else
++                ++unchanged;
++        }
++        return new Preview(changes, unknown, unchanged, shelved);
++    }
++}
+diff --git a/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmDisableListDialog.java b/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmDisableListDialog.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..fb1b4a229b7014985737772cbfda9e048d8c9f43
+--- /dev/null
++++ b/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmDisableListDialog.java
+@@ -0,0 +1,200 @@
++package org.phoebus.applications.alarm.ui.tree;
++
++import java.io.File;
++import java.io.IOException;
++import java.nio.file.Files;
++import java.util.List;
++import java.util.Set;
++import java.util.concurrent.TimeUnit;
++import java.util.stream.Collectors;
++
++import org.phoebus.applications.alarm.client.AlarmClient;
++import org.phoebus.applications.alarm.client.AlarmClientLeaf;
++import org.phoebus.applications.alarm.client.AlarmClientListener;
++import org.phoebus.applications.alarm.model.AlarmTreeItem;
++import org.phoebus.applications.alarm.ui.AlarmUI;
++import org.phoebus.framework.jobs.JobManager;
++import org.phoebus.ui.dialog.ExceptionDetailsErrorDialog;
++import org.phoebus.ui.javafx.UpdateThrottle;
++
++import javafx.application.Platform;
++import javafx.scene.Node;
++import javafx.scene.control.Alert;
++import javafx.scene.control.Button;
++import javafx.scene.control.ButtonType;
++import javafx.scene.control.Dialog;
++import javafx.scene.control.Label;
++import javafx.scene.control.ListView;
++import javafx.scene.control.SelectionMode;
++import javafx.scene.control.TextArea;
++import javafx.scene.layout.HBox;
++import javafx.scene.layout.Priority;
++import javafx.scene.layout.VBox;
++import javafx.stage.FileChooser;
++
++/** Edit the disable list of the configuration displayed in the Alarm Tree. */
++final class AlarmDisableListDialog extends Dialog<Void> implements AlarmClientListener
++{
++    static final String TITLE = "Alarm log disable list";
++
++    private final AlarmClient model;
++    private final ListView<String> listed = new ListView<>();
++    private final TextArea input = new TextArea();
++
++    private volatile Set<String> disabledPaths = Set.of();
++    private final UpdateThrottle updates = new UpdateThrottle(300, TimeUnit.MILLISECONDS,
++            () -> Platform.runLater(this::refresh));
++
++    AlarmDisableListDialog(final Node owner, final AlarmClient model)
++    {
++        this.model = model;
++        initOwner(owner.getScene().getWindow());
++        setTitle(TITLE + " — " + model.getRoot().getName());
++        setResizable(true);
++        listed.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
++        listed.setPlaceholder(new Label("No permanently disabled PVs in the loaded configuration"));
++        listed.setPrefHeight(170);
++        final Button refresh = new Button("Refresh list");
++        refresh.setOnAction(event -> refresh());
++        final Button select = new Button("Use selected names");
++        select.disableProperty().bind(listed.getSelectionModel().selectedItemProperty().isNull());
++        select.setOnAction(event -> input.setText(String.join("\n", listed.getSelectionModel().getSelectedItems())));
++
++        input.setPromptText("One exact PV name per line");
++        input.setPrefRowCount(7);
++        final Button load = new Button("Load text file…");
++        load.setOnAction(event -> loadFile());
++        final Button disable = new Button("Add / Disable…");
++        final Button enable = new Button("Remove / Enable…");
++        disable.setOnAction(event -> preview(false));
++        enable.setOnAction(event -> preview(true));
++        enable.disableProperty().bind(input.textProperty().isEmpty());
++        disable.disableProperty().bind(input.textProperty().isEmpty());
++
++        final VBox content = new VBox(6, new Label("Permanently disabled PVs"), listed,
++                new HBox(6, refresh, select), new Label("PV names to add or remove"), input,
++                new HBox(6, load, disable, enable));
++        VBox.setVgrow(listed, Priority.ALWAYS);
++        content.setPrefWidth(600);
++        getDialogPane().setContent(content);
++        getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
++        setOnShowing(event ->
++        {
++            model.addListener(this);
++            refresh();
++        });
++        setOnHidden(event ->
++        {
++            model.removeListener(this);
++            updates.dispose();
++        });
++    }
++
++    @Override
++    public void itemUpdated(final AlarmTreeItem<?> item)
++    {
++        if (item instanceof AlarmClientLeaf pv && pv.isConfigured() &&
++                AlarmDisableList.isListed(pv.getEnabled()) != disabledPaths.contains(pv.getPathName()))
++            updates.trigger();
++    }
++
++    @Override public void itemAdded(final AlarmTreeItem<?> item) { itemUpdated(item); }
++    @Override public void itemRemoved(final AlarmTreeItem<?> item) { updates.trigger(); }
++    @Override public void serverStateChanged(final boolean alive) {}
++    @Override public void serverModeChanged(final boolean maintenance) {}
++    @Override public void serverDisableNotifyChanged(final boolean disabled) {}
++
++    private void refresh()
++    {
++        final List<AlarmClientLeaf> disabled = AlarmDisableList.registeredPVs(model.getRoot()).stream()
++                .filter(pv -> AlarmDisableList.isListed(pv.getEnabled())).toList();
++        disabledPaths = disabled.stream().map(AlarmClientLeaf::getPathName).collect(Collectors.toUnmodifiableSet());
++        final List<String> names = disabled.stream().map(AlarmClientLeaf::getName).distinct().sorted().toList();
++        if (!names.equals(listed.getItems()))
++            listed.getItems().setAll(names);
++    }
++
++    private void loadFile()
++    {
++        final FileChooser chooser = new FileChooser();
++        chooser.setTitle("Load PV names (UTF-8)");
++        final File file = chooser.showOpenDialog(getDialogPane().getScene().getWindow());
++        if (file != null)
++            try
++            {
++                input.setText(Files.readString(file.toPath()).replaceFirst("^\uFEFF", ""));
++            }
++            catch (IOException ex)
++            {
++                ExceptionDetailsErrorDialog.openError(input, TITLE, "Cannot read " + file, ex);
++            }
++    }
++
++    private void preview(final boolean enable)
++    {
++        final var preview = AlarmDisableList.preview(AlarmDisableList.registeredPVs(model.getRoot()), input.getText(), enable);
++        final List<AlarmDisableList.Change> changes = preview.changes();
++        final Alert alert = new Alert(changes.isEmpty() ? Alert.AlertType.INFORMATION : Alert.AlertType.CONFIRMATION);
++        alert.initOwner(getDialogPane().getScene().getWindow());
++        alert.setTitle(getTitle());
++        alert.setHeaderText((enable ? "Enable " : "Disable ") + changes.size() + " registered alarm entries");
++        final StringBuilder details = new StringBuilder();
++        if (!preview.unknown().isEmpty())
++            details.append("Unregistered names (skipped)\n").append(String.join("\n", preview.unknown())).append("\n\n");
++        for (var change : changes)
++            details.append(change.pv().getPathName()).append('\n');
++        final TextArea paths = new TextArea(details.toString());
++        paths.setEditable(false);
++        paths.setPrefRowCount(8);
++        alert.getDialogPane().setContent(new VBox(6,
++                new Label("Already in requested list state: " + preview.unchanged() +
++                          "    Unregistered names: " + preview.unknown().size()),
++                new Label("Timed shelves converted to permanent disables: " + preview.shelved()), paths));
++        if (alert.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK || changes.isEmpty())
++            return;
++        if (!AlarmUI.mayConfigure(model))
++        {
++            ExceptionDetailsErrorDialog.openError(input, TITLE, "Alarm configuration permission is required.", null);
++            return;
++        }
++        apply(changes, enable);
++    }
++
++    private void apply(final List<AlarmDisableList.Change> changes, final boolean enable)
++    {
++        final String config = model.getRoot().getName();
++        close();
++        JobManager.schedule(TITLE + " — " + config, monitor ->
++        {
++            monitor.beginTask(config, changes.size());
++            int sent = 0;
++            for (int i = 0; i < changes.size(); ++i)
++            {
++                final var change = changes.get(i);
++                try
++                {
++                    if (monitor.isCanceled() || !model.isRunning())
++                        throw new IllegalStateException("Batch stopped");
++                    if (model.updatePVEnablement(change.pv(), change.previous(), enable))
++                        ++sent;
++                    monitor.worked(1);
++                }
++                catch (Exception ex)
++                {
++                    ExceptionDetailsErrorDialog.openError(TITLE, config + ": " + sent +
++                            " confirmed. Stopped at " + change.pv().getPathName() + ". " +
++                            (changes.size() - i - 1) + " subsequent entries were not sent. Refresh the list before retrying.", ex);
++                    return;
++                }
++            }
++            final int confirmed = sent;
++            Platform.runLater(() ->
++            {
++                final Alert result = new Alert(Alert.AlertType.INFORMATION);
++                result.setTitle(TITLE);
++                result.setHeaderText(config + " — " + confirmed + (enable ? " enable" : " disable") + " updates sent to Kafka");
++                result.show();
++            });
++        });
++    }
++}
+diff --git a/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmTreeInstance.java b/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmTreeInstance.java
+index f9254c349f717ddf6cc8af60e70c2b870966fbfa..31deb12e1f53c1cd7371c3ebe38b353a8e36c990 100644
+--- a/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmTreeInstance.java
++++ b/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmTreeInstance.java
+@@ -55,7 +55,8 @@ class AlarmTreeInstance implements AppInstance
+         String itemName = AlarmURI.getRawQueryParametersValues(input).get(AlarmURI.QUERY_PARAMETER_ITEM_NAME);
+         itemName = itemName != null ? URLDecoder.decode(itemName, StandardCharsets.UTF_8) : null;
+ 
+-        tab = new DockItemWithInput(this, create(resource, itemName), resource, null, null);
++        final Node view = create(resource, itemName);
++        tab = new DockItemWithInput(this, view, resource, null, null);
+         Platform.runLater(() -> tab.setLabel(config_name + " " + app.getDisplayName()));
+         tab.addCloseCheck(() ->
+         {
+@@ -63,6 +64,8 @@ class AlarmTreeInstance implements AppInstance
+             return CompletableFuture.completedFuture(true);
+         });
+         DockPane.getActiveDockPane().addTab(tab);
++        if (view instanceof AlarmTreeView tree && "disable_list".equals(AlarmURI.getRawQueryParametersValues(input).get("view")))
++            Platform.runLater(tree::showDisableList);
+     }
+ 
+     @Override
+diff --git a/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmTreeView.java b/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmTreeView.java
+index 83a3efd6aabd1c25c608c96fe4d5b37cedf9de0a..47e275985f942187a0a57716b671a05a32ac5e74 100644
+--- a/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmTreeView.java
++++ b/app/alarm/ui/src/main/java/org/phoebus/applications/alarm/ui/tree/AlarmTreeView.java
+@@ -52,6 +52,7 @@ import javafx.collections.ObservableList;
+ import javafx.geometry.Insets;
+ import javafx.scene.Cursor;
+ import javafx.scene.Node;
++import javafx.scene.control.Alert;
+ import javafx.scene.control.Button;
+ import javafx.scene.control.ContextMenu;
+ import javafx.scene.control.Label;
+@@ -253,7 +254,24 @@ public class AlarmTreeView extends BorderPane implements AlarmClientListener
+         show_disabled.setTooltip(new Tooltip("Expand alarm tree to show disabled PVs"));
+         show_disabled.setOnAction(event -> expandDisabledPVs(tree_view.getRoot()));
+ 
+-        return new ToolBar(no_server, changing, ToolbarHelper.createSpring(), collapse, show_alarms, show_disabled);
++        final Button disableList = new Button(AlarmDisableListDialog.TITLE);
++        disableList.setOnAction(event -> showDisableList());
++        return new ToolBar(no_server, changing, disableList, ToolbarHelper.createSpring(), collapse, show_alarms, show_disabled);
++    }
++
++    void showDisableList()
++    {
++        if (tree_view.getScene() == null)
++            return;
++        if (AlarmUI.mayConfigure(model))
++            new AlarmDisableListDialog(tree_view, model).showAndWait();
++        else
++        {
++            final Alert alert = new Alert(Alert.AlertType.INFORMATION,
++                    "Alarm configuration permission is required.");
++            alert.initOwner(tree_view.getScene().getWindow());
++            alert.showAndWait();
++        }
+     }
+ 
+     ToolBar getToolbar()
+diff --git a/app/alarm/ui/src/test/java/org/phoebus/applications/alarm/ui/tree/AlarmDisableListTest.java b/app/alarm/ui/src/test/java/org/phoebus/applications/alarm/ui/tree/AlarmDisableListTest.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..a7bf5f808b3c5fcd7dda2e893396ba62df338428
+--- /dev/null
++++ b/app/alarm/ui/src/test/java/org/phoebus/applications/alarm/ui/tree/AlarmDisableListTest.java
+@@ -0,0 +1,70 @@
++package org.phoebus.applications.alarm.ui.tree;
++
++import java.time.LocalDateTime;
++import java.util.List;
++import java.util.Set;
++
++import org.junit.jupiter.api.Test;
++import org.phoebus.applications.alarm.client.AlarmClientLeaf;
++import org.phoebus.applications.alarm.client.AlarmClientNode;
++import org.phoebus.applications.alarm.model.json.JsonModelReader;
++import org.phoebus.applications.alarm.model.json.JsonModelWriter;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++class AlarmDisableListTest
++{
++    @Test
++    void matchesExactRegisteredNamesAcrossBranches()
++    {
++        final var first = new AlarmClientLeaf("/SCL3/A", "PT:1");
++        final var second = new AlarmClientLeaf("/SCL3/B", "PT:1");
++        final var other = new AlarmClientLeaf("/SCL3/A", "PT:10");
++        final var leaves = List.of(first, second, other);
++        second.setEnabled(false);
++        final var preview = AlarmDisableList.preview(leaves, " PT:1\r\n\nPT:1\npt:1\nPT:*", false);
++        assertEquals(List.of(first), preview.changes().stream().map(AlarmDisableList.Change::pv).toList());
++        assertEquals(Set.of("pt:1", "PT:*"), preview.unknown());
++        assertEquals(1, preview.unchanged());
++        assertEquals(List.of(second), AlarmDisableList.preview(leaves, "PT:1", true)
++                .changes().stream().map(AlarmDisableList.Change::pv).toList());
++        assertTrue(first.isEnabled());
++    }
++
++    @Test
++    void preservesTimedShelvesUnlessExplicitlyAdded()
++    {
++        final var pv = new AlarmClientLeaf("/SCL3", "PT:1");
++        pv.setEnabledDate(LocalDateTime.now().plusDays(1));
++        final var leaves = List.of(pv);
++        assertFalse(AlarmDisableList.isListed(pv.getEnabled()));
++        assertTrue(AlarmDisableList.preview(leaves, "PT:1", true).changes().isEmpty());
++        assertEquals(1, AlarmDisableList.preview(leaves, "PT:1", false).shelved());
++        assertTrue(AlarmDisableList.preview(leaves, " \n", false).changes().isEmpty());
++    }
++
++    @Test
++    void excludesStateOnlyLeaves()
++    {
++        final var root = new AlarmClientNode(null, "SCL3");
++        new AlarmClientLeaf(root.getPathName(), "PT:1").addToParent(root);
++        assertTrue(AlarmDisableList.registeredPVs(root).isEmpty());
++    }
++
++    @Test
++    void reportsEnableChangeOnReplayAndPreservesOtherSettings() throws Exception
++    {
++        final var pv = new AlarmClientLeaf("/SCL3", "PT:1");
++        pv.setEnabled(false);
++        pv.setDelay(7);
++        pv.setFilter("other > 5");
++        final var copy = pv.createDetachedCopy();
++        copy.setEnabled(true);
++        final var json = JsonModelReader.parseJsonText(JsonModelWriter.toJsonString(copy));
++        assertTrue(JsonModelReader.updateAlarmItemConfig(pv, json));
++        assertTrue(pv.isEnabled());
++        assertEquals(7, pv.getDelay());
++        assertEquals("other > 5", pv.getFilter());
++        assertFalse(JsonModelReader.updateAlarmItemConfig(pv, json));
++    }
++}
