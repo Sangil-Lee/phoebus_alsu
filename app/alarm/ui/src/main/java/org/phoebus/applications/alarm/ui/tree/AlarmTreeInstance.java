@@ -55,7 +55,8 @@ class AlarmTreeInstance implements AppInstance
         String itemName = AlarmURI.getRawQueryParametersValues(input).get(AlarmURI.QUERY_PARAMETER_ITEM_NAME);
         itemName = itemName != null ? URLDecoder.decode(itemName, StandardCharsets.UTF_8) : null;
 
-        tab = new DockItemWithInput(this, create(resource, itemName), resource, null, null);
+        final Node view = create(resource, itemName);
+        tab = new DockItemWithInput(this, view, resource, null, null);
         Platform.runLater(() -> tab.setLabel(config_name + " " + app.getDisplayName()));
         tab.addCloseCheck(() ->
         {
@@ -63,6 +64,8 @@ class AlarmTreeInstance implements AppInstance
             return CompletableFuture.completedFuture(true);
         });
         DockPane.getActiveDockPane().addTab(tab);
+        if (view instanceof AlarmTreeView tree && "disable_list".equals(AlarmURI.getRawQueryParametersValues(input).get("view")))
+            Platform.runLater(tree::showDisableList);
     }
 
     @Override

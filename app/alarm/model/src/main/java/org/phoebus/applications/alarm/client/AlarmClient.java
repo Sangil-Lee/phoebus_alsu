@@ -12,10 +12,12 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.clients.producer.Producer;
 import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.clients.producer.RecordMetadata;
 import org.apache.kafka.common.record.TimestampType;
 import org.phoebus.applications.alarm.AlarmSystem;
 import org.phoebus.applications.alarm.model.AlarmTreeItem;
 import org.phoebus.applications.alarm.model.AlarmTreePath;
+import org.phoebus.applications.alarm.model.EnabledState;
 import org.phoebus.applications.alarm.model.json.JsonModelReader;
 import org.phoebus.applications.alarm.model.json.JsonModelWriter;
 import org.phoebus.applications.alarm.model.json.JsonTags;
@@ -28,6 +30,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
@@ -317,6 +320,8 @@ public class AlarmClient {
                             changed_node = node = findOrCreateNode(path, JsonModelReader.isLeafConfigOrState(json));
                         if (JsonModelReader.updateAlarmItemConfig(node, json))
                             changed_node = node;
+                        if (node instanceof AlarmClientLeaf pv && JsonModelReader.isLeafConfigOrState(json))
+                            pv.markConfigured();
                     }
                 }
             } else if (type.equals(AlarmSystem.STATE_PREFIX)) {   // State update
@@ -523,9 +528,33 @@ public class AlarmClient {
      * @throws Exception on error
      */
     public void sendItemConfigurationUpdate(final String path, final AlarmTreeItem<?> config) throws Exception {
-        final String json = new String(JsonModelWriter.toJsonBytes(config));
+        sendConfiguration(path, config);
+    }
+
+    private Future<RecordMetadata> sendConfiguration(final String path, final AlarmTreeItem<?> config) throws Exception {
+        final String json = JsonModelWriter.toJsonString(config);
         final ProducerRecord<String, String> record = new ProducerRecord<>(config_topic, AlarmSystem.CONFIG_PREFIX + path, json);
-        producer.send(record);
+        return producer.send(record);
+    }
+
+    /** Change only enablement, using the current configuration. Call off the UI thread.
+     *  @return true if an update was sent and acknowledged by the producer
+     */
+    public boolean updatePVEnablement(final AlarmClientLeaf pv, final EnabledState expected,
+                                      final boolean enable) throws Exception {
+        final String path = pv.getPathName();
+        if (!pv.isConfigured() || findNode(path) != pv)
+            throw new IllegalStateException("PV registration changed: " + path);
+
+        final AlarmClientLeaf copy = pv.createDetachedCopy();
+        final EnabledState current = copy.getEnabled();
+        if (!copy.setEnabled(enable))
+            return false;
+        if (!current.equals(expected))
+            throw new IllegalStateException("PV enablement changed since preview: " + path);
+
+        sendConfiguration(path, copy).get(KAFKA_CLIENT_TIMEOUT, TimeUnit.SECONDS);
+        return true;
     }
 
     /**

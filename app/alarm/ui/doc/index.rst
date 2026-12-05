@@ -424,6 +424,22 @@ With the Disable Alarms menu item (Alarm Tree only) user may disable an alarm it
 node. The alarm(s) will stay disabled until explicitly enabled by the user. See also notes below for
 more information on how disabled alarms are handled upon import of the alarm configuration XML file.
 
+Alarm log disable list
+----------------------
+
+In the Alarm Tree toolbar, open **Alarm log disable list** to change registered
+PVs by exact, case-sensitive name across components of the current configuration.
+Paste one PV per line or choose **Load text file…** for a UTF-8 list.
+**Add / Disable…** disables matching entries indefinitely.
+**Remove / Enable…** restores permanently disabled entries. Select names in the
+upper list and click **Use selected names** to restore them without retyping.
+Review the affected alarm paths, unmatched names and timed shelves before pressing OK.
+
+.. toctree::
+   :maxdepth: 1
+
+   scl3-disable-list
+
 Configuration Editor
 --------------------
 

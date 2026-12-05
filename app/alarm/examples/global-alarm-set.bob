@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>Global Alarm Set</name>
+  <width>240</width>
+  <height>60</height>
+  <widget type="action_button" version="3.0.0">
+    <name>Alarm log disable list</name>
+    <text>Alarm log disable list</text>
+    <x>10</x>
+    <y>10</y>
+    <width>220</width>
+    <height>40</height>
+    <actions>
+      <action type="execute">
+        <description>Open the disable list for the configured alarm system</description>
+        <script file="EmbeddedPy">
+          <text><![CDATA[from javafx.application import Platform
+from org.phoebus.applications.alarm import AlarmSystem
+from org.phoebus.applications.alarm.ui import AlarmURI
+from org.phoebus.framework.workbench import ApplicationService
+
+resource = AlarmURI.createURI(AlarmSystem.server, AlarmSystem.config_name, "view=disable_list")
+Platform.runLater(lambda: ApplicationService.createInstance("alarm_tree", resource))
+]]></text>
+        </script>
+      </action>
+    </actions>
+  </widget>
+</display>

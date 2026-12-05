@@ -220,7 +220,7 @@ public class JsonModelReader
                     if (enabled_date.isAfter(LocalDateTime.now())) {
                         changed |= node.setEnabledDate(enabled_date);
                     } else {
-                        node.setEnabled(true);
+                        changed |= node.setEnabled(true);
                     }
                  }
                  catch (Exception ex) {
@@ -230,7 +230,7 @@ public class JsonModelReader
             }
         }
         else {
-            node.setEnabled(true);
+            changed |= node.setEnabled(true);
         }
 
 

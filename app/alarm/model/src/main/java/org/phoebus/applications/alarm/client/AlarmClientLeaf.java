@@ -27,6 +27,20 @@ import org.phoebus.applications.alarm.model.SeverityLevel;
 @SuppressWarnings("nls")
 public class AlarmClientLeaf extends AlarmTreeItemWithState<ClientState> implements AlarmTreeLeaf
 {
+    // State replay can create a leaf before its configuration record arrives.
+    private volatile boolean configured;
+
+    void markConfigured()
+    {
+        configured = true;
+    }
+
+    /** @return Whether the client has received a configuration for this leaf */
+    public boolean isConfigured()
+    {
+        return configured;
+    }
+
     private volatile String description;
 
     private final AtomicBoolean latching = new AtomicBoolean(true);

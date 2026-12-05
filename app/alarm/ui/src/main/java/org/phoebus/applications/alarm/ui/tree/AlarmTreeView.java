@@ -52,6 +52,7 @@ import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
@@ -253,7 +254,24 @@ public class AlarmTreeView extends BorderPane implements AlarmClientListener
         show_disabled.setTooltip(new Tooltip("Expand alarm tree to show disabled PVs"));
         show_disabled.setOnAction(event -> expandDisabledPVs(tree_view.getRoot()));
 
-        return new ToolBar(no_server, changing, ToolbarHelper.createSpring(), collapse, show_alarms, show_disabled);
+        final Button disableList = new Button(AlarmDisableListDialog.TITLE);
+        disableList.setOnAction(event -> showDisableList());
+        return new ToolBar(no_server, changing, disableList, ToolbarHelper.createSpring(), collapse, show_alarms, show_disabled);
+    }
+
+    void showDisableList()
+    {
+        if (tree_view.getScene() == null)
+            return;
+        if (AlarmUI.mayConfigure(model))
+            new AlarmDisableListDialog(tree_view, model).showAndWait();
+        else
+        {
+            final Alert alert = new Alert(Alert.AlertType.INFORMATION,
+                    "Alarm configuration permission is required.");
+            alert.initOwner(tree_view.getScene().getWindow());
+            alert.showAndWait();
+        }
     }
 
     ToolBar getToolbar()

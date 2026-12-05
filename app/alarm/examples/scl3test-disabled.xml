@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config name="scl3test">
+  <component name="A">
+    <pv name="SCL3TEST:LISTED">
+      <description>A:LISTED</description>
+      <enabled>false</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+  </component>
+  <component name="B">
+  </component>
+  <component name="C">
+    <pv name="SCL3TEST:CONTROL">
+      <description>C:CONTROL</description>
+      <enabled>false</enabled>
+      <latching>false</latching>
+      <annunciating>true</annunciating>
+    </pv>
+  </component>
+</config>
