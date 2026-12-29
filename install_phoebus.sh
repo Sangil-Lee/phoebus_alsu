@@ -67,7 +67,8 @@ ES_PORT="9200"
 ALARM_LOGGER_PORT="9000"         # server.port of the alarm logger REST service
 SAVE_RESTORE_PORT="9100"         # server.port of the save-and-restore service
 SAVE_RESTORE_PATH="/save-restore"  # server.servlet.contextPath of that service
-ALARM_CONFIG_LOGGER_PORT="8081"  # spring boot port of the configuration logger
+## The configuration logger has no port : it is built on spring-boot-starter,
+## without a web server, and only writes to its git repository.
 ALARM_CONFIG_REPO="/var/lib/phoebus/alarm-config-repo"   # local git repo of the config logger
 
 KAFKA_VER="3.9.1"
@@ -1561,7 +1562,7 @@ User=${PHOEBUS_USER}
 Group=${PHOEBUS_USER}
 WorkingDirectory=${SERVICES_PREFIX}/alarm-config-logger
 Environment=JAVA_HOME=${JAVA_HOME_DETECTED}
-ExecStart=${JAVA_HOME_DETECTED}/bin/java -Dserver.port=${ALARM_CONFIG_LOGGER_PORT} \\
+ExecStart=${JAVA_HOME_DETECTED}/bin/java \\
           -jar ${SERVICES_PREFIX}/alarm-config-logger/alarm-config-logger.jar \\
           -properties ${SERVICES_PREFIX}/alarm-config-logger/alarm_config_logger.properties
 # a JVM stopped with SIGTERM exits 143, that is a clean shutdown
