@@ -738,6 +738,22 @@ function stage_pkgs
 ## ----------------------------------------------------------------------------
 ## JDK and Maven
 ## ----------------------------------------------------------------------------
+## A package update renames /usr/lib/jvm/java-17-openjdk-<version>, which breaks
+## every unit file that holds that path. Prefer the unversioned link that the
+## distribution keeps pointing at the current build of the same major version.
+function stable_jdk_home
+{
+    local real link
+    real="$(realpath "$1")"
+    for link in "/usr/lib/jvm/java-$2-openjdk" "/usr/lib/jvm/java-$2"; do
+        if [[ -L "${link}" && "$(realpath "${link}")" == "${real}" ]]; then
+            echo "${link}"
+            return 0
+        fi
+    done
+    echo "${real}"
+}
+
 function find_system_jdk
 {
     local candidate javac_ver
@@ -750,7 +766,7 @@ function find_system_jdk
         javac_ver="$("${candidate}/bin/javac" -version 2>&1 | awk '{print $2}' | cut -d. -f1)"
         [[ "${javac_ver}" =~ ^[0-9]+$ ]] || continue
         if (( javac_ver >= JDK_MAJOR )); then
-            realpath "${candidate}"
+            stable_jdk_home "${candidate}" "${javac_ver}"
             return 0
         fi
     done
